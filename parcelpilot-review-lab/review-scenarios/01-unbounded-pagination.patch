@@ -25,4 +25,4 @@
 +          return sendJson(res, 200, result);
          }
          const shipmentMatch = url.pathname.match(/^\/api\/shipments\/([^/]+)$/);
-         if (req.method === "GET" && shipmentMatch) {
+         if (req.method === "GET" && shipmentMatch) 
