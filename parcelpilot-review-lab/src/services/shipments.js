@@ -9,7 +9,17 @@ import {
 const VALID_STATUSES = new Set(["pending", "in_transit", "delivered", "delayed"]);
 
 export function listShipmentsService(filters) {
-  return listShipments(filters);
+  const all = listShipments(filters);
+  const page = Number(filters.page || 1);
+  const limit = Number(filters.limit || all.length);
+  const start = (page - 1) * limit;
+
+  return {
+    data: all.slice(start, start + limit),
+    page,
+    limit,
+    total: all.length
+  };
 }
 
 export function getShipmentService(id) {
