@@ -68,8 +68,20 @@ export function createServer() {
           return sendJson(res, 200, getMetricsService());
         }
         if (req.method === "GET" && url.pathname === "/api/shipments") {
-          const data = listShipmentsService({ q: url.searchParams.get("q") || "", status: url.searchParams.get("status") || "" });
-          return sendJson(res, 200, { data, count: data.length });
+          const result = listShipmentsService({
+            q: url.searchParams.get("q") || "",
+            status: url.searchParams.get("status") || "",
+            page: url.searchParams.get("page"),
+            limit: url.searchParams.get("limit")
+          });
+
+          return sendJson(res, 200, {
+            data: result.data,
+            count: result.total,
+            page: result.page,
+            limit: result.limit,
+            total: result.total
+          });
         }
         const shipmentMatch = url.pathname.match(/^\/api\/shipments\/([^/]+)$/);
         if (req.method === "GET" && shipmentMatch) {
