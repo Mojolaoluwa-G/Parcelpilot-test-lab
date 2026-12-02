@@ -1,0 +1,13 @@
+--- a/src/services/shipments.js
++++ b/src/services/shipments.js
+@@ -40,3 +40,10 @@
+ export function getMetricsService() {
+   return getMetrics();
+ }
++
++export function isDispatchCutoffPassed(timestamp) {
++  // Dispatch cutoff is 5:00 PM Lagos time.
++  const cutoff = new Date(timestamp);
++  cutoff.setHours(17, 0, 0, 0);
++  return new Date() > cutoff;
++}

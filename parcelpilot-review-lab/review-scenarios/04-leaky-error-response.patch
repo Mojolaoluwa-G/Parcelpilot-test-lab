@@ -1,0 +1,11 @@
+--- a/src/server.js
++++ b/src/server.js
+@@ -91,7 +91,7 @@
+       if (req.method === "GET") return await serveStatic(url.pathname, res);
+       return sendJson(res, 405, { error: "Method not allowed" });
+     } catch (error) {
+-      return sendJson(res, error.status || 500, { error: error.status ? error.message : "Internal server error" });
++      return sendJson(res, error.status || 500, { error: error.message, stack: error.stack });
+     }
+   });
+ }

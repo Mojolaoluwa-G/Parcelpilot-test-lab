@@ -1,0 +1,19 @@
+--- a/src/services/shipments.js
++++ b/src/services/shipments.js
+@@ -1,3 +1,4 @@
++import { sendDispatchNotification } from "./notifications.js";
+ import {
+   createShipment,
+   getShipment,
+@@ -26,7 +27,10 @@
+   if (!Number.isFinite(amount) || amount < 0) {
+     return { error: { status: 400, message: "Amount must be a valid non-negative number" } };
+   }
+-  return { data: createShipment({ ...body, amount }) };
++  const shipment = createShipment({ ...body, amount });
++  // Notify the assigned driver immediately after creating the shipment.
++  sendDispatchNotification(shipment);
++  return { data: shipment };
+ }
+ 
+ export function updateShipmentStatusService(id, status) {

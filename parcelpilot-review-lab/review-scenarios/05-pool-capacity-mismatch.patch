@@ -1,0 +1,12 @@
+--- a/src/config.js
++++ b/src/config.js
+@@ -0,0 +1,9 @@
++export const databaseConfig = {
++  host: process.env.DB_HOST,
++  maxConnections: 20,
++  idleTimeoutMs: 30_000
++};
++
++export const apiTaskScaling = { min: 4, max: 12 };
++
++// Each API task may open up to maxConnections database connections.

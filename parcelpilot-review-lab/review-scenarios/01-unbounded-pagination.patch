@@ -1,0 +1,28 @@
+--- a/src/services/shipments.js
++++ b/src/services/shipments.js
+@@ -9,7 +9,11 @@
+ const VALID_STATUSES = new Set(["pending", "in_transit", "delivered", "delayed"]);
+ 
+ export function listShipmentsService(filters) {
+-  return listShipments(filters);
++  const all = listShipments(filters);
++  const page = Number(filters.page || 1);
++  const limit = Number(filters.limit || all.length);
++  const start = (page - 1) * limit;
++  return { data: all.slice(start, start + limit), page, limit, total: all.length };
+ }
+ 
+ export function getShipmentService(id) {
+--- a/src/server.js
++++ b/src/server.js
+@@ -68,8 +68,8 @@
+           return sendJson(res, 200, getMetricsService());
+         }
+         if (req.method === "GET" && url.pathname === "/api/shipments") {
+-          const data = listShipmentsService({ q: url.searchParams.get("q") || "", status: url.searchParams.get("status") || "" });
+-          return sendJson(res, 200, { data, count: data.length });
++          const result = listShipmentsService({ q: url.searchParams.get("q") || "", status: url.searchParams.get("status") || "", page: url.searchParams.get("page"), limit: url.searchParams.get("limit") });
++          return sendJson(res, 200, result);
+         }
+         const shipmentMatch = url.pathname.match(/^\/api\/shipments\/([^/]+)$/);
+         if (req.method === "GET" && shipmentMatch) {

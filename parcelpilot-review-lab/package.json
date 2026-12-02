@@ -1,0 +1,14 @@
+{
+  "name": "parcelpilot-review-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small dispatch SaaS demo and realistic GitHub PR code-review testbed.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/services/shipments.js && node --check src/store.js"
+  },
+  "engines": { "node": ">=20" }
+}
